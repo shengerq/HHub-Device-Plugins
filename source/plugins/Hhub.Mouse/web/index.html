@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>鼠标设置</title><link rel="stylesheet" href="mouse.css?v=1.0.4"><script src="runtime-hours.js" defer></script><script src="mouse.js?v=1.0.4" defer></script></head>
+<body><main>
+<header>
+ <div class="header-left"><h1 id="device-name">雷柏 VT3S MAX</h1><span id="connection-state" class="connection-state">正在读取连接</span><span id="battery-item" hidden><span id="battery"></span><span id="charging"></span></span></div>
+ <select id="configuration" aria-label="当前板载配置" disabled><option>正在读取配置</option></select>
+</header>
+<nav id="tabs" aria-label="鼠标设置分区"><button data-tab="dpi" class="selected">DPI 设置</button><button data-tab="buttons">改键</button><button data-tab="performance">性能</button><button data-tab="sensor">参数</button><button data-tab="power">鼠标设置</button></nav>
+<div id="message" role="status">正在读取设备信息…</div>
+<div class="pages">
+<section id="page-dpi" class="page active two">
+ <article class="card dpi-stages"><h2>DPI 档位</h2><div id="stages" class="stages"></div><div class="actions"><button id="add-stage" aria-label="添加 DPI 档位">＋</button><button id="remove-stage" aria-label="删除当前 DPI 档位">−</button></div><div id="dpi-summary"></div></article>
+ <article class="card"><h2>DPI 设置</h2><form id="dpi-form"><div class="fields three"><select id="stage" hidden aria-hidden="true"></select><label>X 轴 DPI<input id="dpi-x" type="number" min="50" max="45000" step="1" placeholder="—" required></label><label>Y 轴 DPI<input id="dpi-y" type="number" min="50" max="45000" step="1" placeholder="—" required></label></div><label class="checkbox"><input id="linked" type="checkbox" checked>X / Y 相同</label><input id="dpi-slider" type="range" min="50" max="45000" step="50" aria-label="DPI 滑块"><div class="quick-values" id="dpi-presets"></div></form></article>
+</section>
+<section id="page-buttons" class="page button-page">
+ <div class="mouse-diagrams">
+  <div class="mouse-top-diagram" aria-label="鼠标正面按键">
+   <img data-body-image src="assets/vt3s-max-white.svg" alt="鼠标正面本体示意图">
+   <button class="physical-key key-left selected" data-physical="left">左键</button><button class="physical-key key-forward" data-physical="forward">前进键</button><button class="physical-key key-back" data-physical="back">后退键</button>
+   <button class="physical-key key-wheel-up" data-physical="wheelUp">滚轮前滚</button><button class="physical-key key-middle" data-physical="middle">中键</button><button class="physical-key key-wheel-down" data-physical="wheelDown">滚轮后滚</button><button class="physical-key key-right" data-physical="right">右键</button>
+  </div>
+  <div class="mouse-bottom-diagram" aria-label="鼠标底部按键">
+   <svg viewBox="0 0 200 330" role="img" aria-label="鼠标底面示意图"><path d="M100 8C45 8 22 43 22 103L14 235C11 290 43 322 100 322S189 290 186 235L178 103C178 43 155 8 100 8Z" fill="var(--control)" stroke="var(--muted)" stroke-width="3"/><path d="M46 55Q100 24 154 55L151 80Q100 65 49 80Z" fill="var(--border)"/><path d="M42 260Q100 292 158 260L156 282Q100 316 44 282Z" fill="var(--border)"/><rect x="65" y="100" width="70" height="145" rx="22" fill="var(--bg)" stroke="var(--border)"/><rect x="83" y="146" width="34" height="50" rx="17" fill="var(--muted)"/><rect x="91" y="158" width="18" height="26" rx="9" fill="var(--bg)"/><circle cx="117" cy="119" r="8" fill="var(--accent)"/></svg>
+   <button class="physical-key key-diy" data-physical="diy">DIY 键</button>
+  </div>
+ </div>
+ <div class="mapping-heading"><strong id="selected-physical">左键</strong><span id="button-current">当前映射：—</span><span id="button-support"></span></div>
+ <div class="subtabs mapping-categories" id="button-categories"><button data-category="normal" class="selected">常规</button><button data-category="consumer">多媒体</button><button data-category="keyboard">键盘字符</button><button data-category="combination">组合键</button></div>
+ <article class="card mapping-tray"><div id="action-choices" class="action-choices"></div><div id="key-fields" hidden><input id="key-capture" placeholder="点击这里，直接按键捕获" readonly><div id="modifier-fields" class="modifiers" hidden><label><input id="mod-ctrl" type="checkbox">Ctrl</label><label><input id="mod-shift" type="checkbox">Shift</label><label><input id="mod-alt" type="checkbox">Alt</label><label><input id="mod-win" type="checkbox">Win</label></div><div id="keyboard-choices" class="keyboard-choices"></div></div>
+ <form id="button-form" hidden><select id="physical-button"><option value="left">左键</option><option value="middle">中键</option><option value="right">右键</option><option value="forward">前进键</option><option value="back">后退键</option><option value="diy">DIY 键</option><option value="wheelUp">滚轮前滚</option><option value="wheelDown">滚轮后滚</option></select><label id="normal-action-row"><select id="button-action"></select></label><select id="key-code"></select><button id="apply-button">应用</button></form>
+ </article>
+</section>
+<section id="page-performance" class="page one">
+ <div class="three">
+  <article class="card"><h2>无线射频策略</h2><div id="setting-wirelessStrategy"></div></article>
+  <article class="card"><h2>续航计算器</h2><strong id="battery-estimate">—</strong><p id="battery-estimate-status">满电连续使用参考</p></article>
+  <article class="card"><h2>通信协议</h2><div id="setting-commProtocol"></div></article>
+ </div>
+ <article class="card"><h2>性能模式</h2><div id="performance-modes" class="modes"></div><p id="performance-support"></p></article>
+ <article class="card rates-card">
+  <h2>按键扫描率</h2><div id="key-scan-options" class="rate-options" role="group" aria-label="按键扫描率"></div>
+  <h2>回报率</h2><div id="polling-options" class="rate-options" role="group" aria-label="回报率"></div>
+ </article>
+</section>
+<section id="page-sensor" class="page two">
+ <article class="card"><h2>跟踪与校正</h2><div id="setting-motionSync"></div><div id="setting-linearCorrection"></div><div id="setting-waveCorrection"></div><div id="setting-glassMode"></div></article>
+ <article class="card"><h2>光学引擎</h2><div id="setting-opticalHeight"></div><div id="setting-sensorAngle"></div></article>
+ <article class="card sensor-debounce"><h2>按键防抖</h2><div class="two"><div id="setting-debounceDown"></div><div id="setting-debounceUp"></div></div></article>
+</section>
+<section id="page-power" class="page two">
+ <div class="power-settings">
+  <article class="card"><h2>无线休眠时间</h2><label class="checkbox"><input id="sleep-enabled" type="checkbox" disabled>启用无线休眠</label><div id="setting-sleepMinutes"></div><p>可调节 2–120 分钟。</p></article>
+  <article class="card"><h2>显示名称</h2><form id="rename-form"><label>设备名称<input id="display-name" maxlength="80" required></label><button id="rename" class="primary">保存名称</button></form></article>
+ </div>
+ <article class="card"><h2>产品颜色显示</h2>
+  <img id="color-preview" class="small-body" src="assets/vt3s-max-white.svg" alt="当前配色的鼠标">
+  <div id="colors" class="color-options" aria-label="鼠标显示颜色">
+   <button type="button" data-color="black" aria-pressed="false"><span class="color-dot" aria-hidden="true"></span>星空黑</button>
+   <button type="button" data-color="white" aria-pressed="false"><span class="color-dot" aria-hidden="true"></span>皎月白</button>
+   <button type="button" data-color="yellow" aria-pressed="false"><span class="color-dot" aria-hidden="true"></span>炽光黄</button>
+   <button type="button" data-color="pink" aria-pressed="false"><span class="color-dot" aria-hidden="true"></span>树莓粉</button>
+  </div>
+ </article>
+</section>
+</div>
+</main></body></html>

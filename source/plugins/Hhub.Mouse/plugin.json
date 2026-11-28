@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "hhub.mouse",
+  "name": "鼠标",
+  "version": "0.3.3",
+  "author": "Hhub",
+  "description": "VT3S MAX：DPI、按键、性能、传感器、电源与外观的分页设置",
+  "category": "device",
+  "entryPoint": "Hhub.Mouse.exe",
+  "transport": "stdio-v1",
+  "supportsCommandResults": true,
+  "activationPages": [
+    "home",
+    "scenes",
+    "sceneCreate",
+    "sceneDetail",
+    "devices"
+  ],
+  "uiAssembly": "ui/Hhub.Mouse.Ui.dll",
+  "requiredCapabilities": [
+    "device.overview.v1",
+    "page.module.v1",
+    "page.web.v1",
+    "device-presentation.v1",
+    "page.full-content.v1",
+    "device-entry.v1",
+    "device-artwork.svg.v1",
+    "device.battery.v1"
+  ],
+  "snapshotMaxAgeSeconds": 15,
+  "shutdownTimeoutSeconds": 4,
+  "permissions": [
+    "device.read",
+    "device.write",
+    "settings.write"
+  ],
+  "deviceNames": [
+    "Rapoo VT3S MAX",
+    "雷柏 VT3S MAX"
+  ],
+  "devicePresentations": [
+    {
+      "vid": "24AE",
+      "pid": "1421",
+      "name": "雷柏 VT3S MAX",
+      "category": "鼠标",
+      "image": "assets/vt3s-max.svg"
+    },
+    {
+      "vid": "24AE",
+      "pid": "4621",
+      "name": "雷柏 VT3S MAX",
+      "category": "鼠标",
+      "image": "assets/vt3s-max.svg"
+    }
+  ],
+  "deviceMatches": [
+    {
+      "vid": "24AE",
+      "pid": "1421"
+    },
+    {
+      "vid": "24AE",
+      "pid": "4621"
+    },
+    {
+      "vid": "24AE",
+      "pid": "14FF"
+    },
+    {
+      "vid": "24AE",
+      "pid": "1500"
+    },
+    {
+      "vid": "24AE",
+      "pid": "1501"
+    }
+  ],
+  "commands": [
+    {
+      "id": "saveConfiguration",
+      "name": "保存 DPI 与回报率配置",
+      "resource": "mouse.configuration.save",
+      "parameters": [{ "key": "name", "name": "配置名称", "type": "string" }]
+    },
+    {
+      "id": "applyConfiguration",
+      "name": "选择板载配置",
+      "sceneConfigurable": true,
+      "resource": "mouse.configuration",
+      "parameters": [{ "key": "name", "name": "配置名称", "type": "string" }]
+    },
+    {
+      "id": "renameDevice",
+      "name": "保存设备显示名称",
+      "resource": "mouse.name",
+      "parameters": [
+        {
+          "key": "name",
+          "name": "显示名称",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "exportDiagnostics",
+      "name": "导出诊断",
+      "resource": "mouse.diagnostics.export"
+    },
+    {
+      "id": "refresh",
+      "name": "刷新状态",
+      "resource": "mouse.refresh"
+    },
+    {
+      "id": "setDpi",
+      "name": "设置 DPI",
+      "resource": "mouse.dpi",
+      "sceneConfigurable": true,
+      "parameters": [
+        {
+          "key": "dpi",
+          "name": "X DPI",
+          "type": "number",
+          "minimum": 50,
+          "maximum": 45000,
+          "defaultValue": 800
+        },
+        {
+          "key": "dpiY",
+          "name": "Y DPI（0 = 跟随 X）",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 45000,
+          "defaultValue": 0
+        },
+        {
+          "key": "stage",
+          "name": "档位（0 = 当前）",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6,
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "id": "setPollingRate",
+      "name": "设置回报率",
+      "resource": "mouse.pollingRate",
+      "sceneConfigurable": true,
+      "parameters": [
+        {
+          "key": "hz",
+          "name": "回报率 Hz（125/250/500/1000/2000/4000/8000）",
+          "type": "number",
+          "minimum": 125,
+          "maximum": 8000,
+          "defaultValue": 1000
+        }
+      ]
+    },
+    {
+      "id": "setStage",
+      "name": "切换 DPI 档位",
+      "resource": "mouse.dpi.stage",
+      "conflictResource": "mouse.dpi",
+      "parameters": [
+        {
+          "key": "stage",
+          "name": "档位",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6,
+          "defaultValue": 1
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "name": "恢复首次修改前原值",
+      "resource": "mouse.restore"
+    },
+    {
+      "name": "设置设备参数",
+      "resource": "mouse.setting",
+      "id": "setSetting"
+    },
+    {
+      "name": "设置按键映射",
+      "resource": "mouse.button",
+      "id": "setButton"
+    },
+    {
+      "name": "设置完整DPI档位",
+      "resource": "mouse.dpi.table",
+      "id": "setDpiTable"
+    },
+    {
+      "name": "设置显示颜色",
+      "resource": "mouse.appearance",
+      "id": "setColor"
+    },
+    {
+      "name": "保存宏草稿",
+      "resource": "mouse.macro.draft",
+      "id": "saveMacro"
+    },
+    {
+      "name": "打开雷柏官方驱动支持",
+      "resource": "mouse.vendor.support",
+      "id": "openOfficialDriver"
+    }
+  ],
+  "page": {
+    "title": "鼠标",
+    "layout": "declarative",
+    "fullContent": true,
+    "showManagementActions": false,
+    "showSettingsShortcut": false,
+    "elements": [
+      {
+        "type": "web",
+        "label": "鼠标设置"
+      }
+    ]
+  },
+  "deviceOverview": { "refreshCommand": "refresh", "applyCommand": "applyConfiguration" },
+  "batteryTelemetry": {
+    "refreshCommand": "refresh",
+    "cacheSeconds": 120
+  }
+}

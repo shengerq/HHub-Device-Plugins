@@ -1,0 +1,61 @@
+{
+  "equalTabSpacing": true,
+  "header": [{"id":"mouse.onboard.active","control":"choice","optionsFrom":"mouse.onboard.slots"}],
+  "overview": "assets/vt3s-max-black.png",
+  "overviewCategory": "鼠标",
+  "overviewVariants": ["assets/vt3s-max-white.png","assets/vt3s-max-black.png","assets/vt3s-max-yellow.png","assets/vt3s-max-pink.png"],
+  "artwork": {"valueFrom":"device.color","variants":["assets/vt3s-max-white.png","assets/vt3s-max-black.png","assets/vt3s-max-yellow.png","assets/vt3s-max-pink.png"]},
+  "sections": [
+    {
+      "name": "性能",
+      "rows": [
+        {"id":"mouse.dpi.table","control":"axis-table","step":10},
+        {"id":"mouse.wireless.strategy","control":"choice","controlWidth":224,"options":[{"value":0,"name":"智能调节"},{"value":1,"name":"满格射频"}]},
+        {"id":"mouse.runtime.estimate","control":"readout","controlWidth":224},
+        {"id":"mouse.wireless.protocol","control":"choice","controlWidth":224,"options":[{"value":0,"name":"高效协议 Turbo"},{"value":2,"name":"初始协议"}]},
+        {"id":"mouse.performance.mode","control":"choice","controlWidth":224,"options":[{"value":5,"name":"狂暴竞技模式"},{"value":4,"name":"竞技超核模式"},{"value":3,"name":"超核模式"},{"value":2,"name":"火力模式"},{"value":1,"name":"均衡模式"},{"value":0,"name":"办公模式"}]},
+        {"id":"mouse.scan.hz","control":"choice","controlWidth":224,"options":[{"value":1000,"name":"1000 Hz"},{"value":2000,"name":"2000 Hz"},{"value":4000,"name":"4000 Hz"},{"value":8000,"name":"8000 Hz"}]},
+        {"id":"mouse.polling.hz","control":"choice","controlWidth":224,"options":[{"value":125,"name":"125 Hz"},{"value":250,"name":"250 Hz"},{"value":500,"name":"500 Hz"},{"value":1000,"name":"1000 Hz"},{"value":2000,"name":"2000 Hz"},{"value":4000,"name":"4000 Hz"},{"value":8000,"name":"8000 Hz"}]}
+      ]
+    },
+    {
+      "name": "按键",
+      "selector": "物理按键",
+      "showArtwork": true,
+      "rows": [
+        {"id":"mouse.button.left","control":"key-binding"},
+        {"id":"mouse.button.middle","control":"key-binding"},
+        {"id":"mouse.button.right","control":"key-binding"},
+        {"id":"mouse.button.forward","control":"key-binding"},
+        {"id":"mouse.button.back","control":"key-binding"},
+        {"id":"mouse.button.diy","control":"key-binding"}
+      ]
+    },
+    {
+      "name": "参数",
+      "rows": [
+        {"id":"mouse.sensor.sync","control":"toggle"},
+        {"id":"mouse.sensor.linear","control":"toggle"},
+        {"id":"mouse.sensor.wave","control":"toggle"},
+        {"id":"windows.mouse.pointer.speed","control":"slider"},
+        {"id":"windows.mouse.wheel.lines","control":"slider","alternate":{"value":-1,"name":"滚动整页"},"initialValue":3,"controlWidth":224},
+        {"id":"mouse.sensor.glass","control":"toggle"},
+        {"id":"mouse.sensor.height","control":"slider","step":0.1},
+        {"id":"mouse.sensor.angle","control":"slider","step":1},
+        {"id":"mouse.debounce.down","control":"slider","step":1},
+        {"id":"mouse.debounce.up","control":"slider","step":1}
+      ]
+    },
+    {
+      "name": "设置",
+      "inlineDisplayOptions": true,
+      "showArtwork": true,
+      "rows": [
+        {"id":"mouse.battery.led","control":"toggle"},
+        {"id":"device.color","control":"choice","controlWidth":224,"options":[{"value":1,"name":"皎月白"},{"value":2,"name":"星空黑"},{"value":3,"name":"炽光黄"},{"value":4,"name":"树莓粉"}]},
+        {"id":"mouse.sleep.minutes","control":"slider","step":1,"alternate":{"value":0,"name":"关闭"},"minimum":2,"initialValue":10,"controlWidth":224},
+        {"id":"device.name","control":"text","controlWidth":224}
+      ]
+    }
+  ]
+}

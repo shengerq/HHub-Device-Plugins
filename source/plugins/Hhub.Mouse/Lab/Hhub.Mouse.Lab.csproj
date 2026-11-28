@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+    <AssemblyName>Hhub.Mouse.Lab</AssemblyName>
+    <Version>1.0.14</Version>
+    <BatteryCompiler Condition="'$(BatteryCompiler)' == ''">g++</BatteryCompiler>
+    <BatteryIconArgument Condition="'$(BatteryIconResource)' != ''">"$(BatteryIconResource)"</BatteryIconArgument>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Hhub.PluginSdk" Version="[1.0.0-preview.1]" />
+    <Compile Include="../*.cs" Exclude="../Program.cs" />
+    <Compile Include="../../../components/DevicePresentation/PhysicalConnections.cs" Link="PhysicalConnections.cs" />
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="device-page.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="assets/*.png;runtime-hours.json"
+          CopyToOutputDirectory="IfDifferent" CopyToPublishDirectory="IfDifferent" />
+    <None Include="../LICENSE;../licenses/*.md" Link="licenses/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildTrayBattery" BeforeTargets="CopyFilesToOutputDirectory"
+          Inputs="$(MSBuildProjectDirectory)/Battery.cpp;$(MSBuildProjectFullPath);$(BatteryIconResource)"
+          Outputs="$(TargetDir)tray-battery.exe">
+    <MakeDir Directories="$(TargetDir)" />
+    <Exec Command="&quot;$(BatteryCompiler)&quot; -std=c++17 -Os -s -municode -static -Wall -Wextra &quot;$(MSBuildProjectDirectory)/Battery.cpp&quot; $(BatteryIconArgument) -o &quot;$(TargetDir)tray-battery.exe&quot; -lsetupapi -lhid -lcfgmgr32 -lbcrypt" />
+  </Target>
+  <Target Name="PublishTrayBattery" BeforeTargets="CopyFilesToPublishDirectory" DependsOnTargets="BuildTrayBattery">
+    <Copy SourceFiles="$(TargetDir)tray-battery.exe" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>
