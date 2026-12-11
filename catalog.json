@@ -17,6 +17,23 @@
       "minimumHostVersion": "1.0.0",
       "channel": "stable",
       "brand": "Rapoo"
+    },
+    {
+      "id": "hhub.rog-ace-hfx",
+      "name": "ROG 魔导士 Ace HFX",
+      "version": "0.1.84",
+      "description": "配置触发行程、板载配置、按键映射和灯效。",
+      "platform": "windows-x64",
+      "protocol": "hhub.plugin/1",
+      "downloadUrl": "https://github.com/shengerq/HHub-Device-Plugins/releases/download/v1.0.23/Hhub.RogAceHfx-0.1.84.hhub",
+      "releaseUrl": "https://github.com/shengerq/HHub-Device-Plugins/releases/tag/v1.0.23",
+      "bytes": 218194,
+      "sha256": "2ca06d952e719ac73fddd53d16fd60fb570c3012f65301c8ed9eb8429eaa018d",
+      "signerSha256": "380204B21F97FD8D98A5B2B4C3B433B2CEEE0CDC786E56381B0AF0B663122B7F",
+      "author": "HHub",
+      "minimumHostVersion": "1.0.0",
+      "channel": "stable",
+      "brand": "ROG"
     }
   ]
 }
